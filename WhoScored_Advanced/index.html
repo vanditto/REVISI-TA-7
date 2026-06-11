@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    />
+    <title>WhoScored – FIFA World Cup 2026</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="desktop-shell">
+      <aside class="desktop-sidebar">
+        <div class="sidebar-logo">who<span>scored</span></div>
+
+        <div class="sidebar-section-label">Main</div>
+        <nav class="sidebar-nav">
+          <button
+            class="sidebar-nav-item active"
+            id="sb-live"
+            onclick="showMainPage('live');setSidebarActive('sb-live')"
+          >
+            <span class="icon">⚡</span> Live Scores
+          </button>
+          <button
+            class="sidebar-nav-item"
+            id="sb-stats"
+            onclick="showMainPage('stats');setSidebarActive('sb-stats')"
+          >
+            <span class="icon">📊</span> Statistics
+          </button>
+          <button
+            class="sidebar-nav-item"
+            id="sb-news"
+            onclick="showMainPage('news');setSidebarActive('sb-news')"
+          >
+            <span class="icon">📰</span> News
+          </button>
+        </nav>
+
+        <hr class="sidebar-divider" />
+
+        <div class="sidebar-section-label">Tools</div>
+        <nav class="sidebar-nav">
+          <button
+            class="sidebar-nav-item"
+            id="sb-dream"
+            onclick="showMainPage('dream');setSidebarActive('sb-dream')"
+          >
+            <span class="icon">⭐</span> Dream XI
+          </button>
+        </nav>
+
+        <hr class="sidebar-divider" />
+
+        <div class="sidebar-section-label">Favorites</div>
+        <nav class="sidebar-nav">
+          <button
+            class="sidebar-nav-item"
+            onclick="showMainPage('stats');setSidebarActive(null);setTimeout(()=>showPage('page-fav-team'),50)"
+          >
+            <span class="icon">🏴</span> Teams
+          </button>
+          <button
+            class="sidebar-nav-item"
+            onclick="showMainPage('stats');setSidebarActive(null);setTimeout(()=>showPage('page-fav-player'),50)"
+          >
+            <span class="icon">👤</span> Players
+          </button>
+        </nav>
+
+        <hr class="sidebar-divider" />
+
+        <button class="sidebar-search-btn" onclick="showPage('page-search')">
+          <span>⌕</span> Search…
+        </button>
+      </aside>
+
+      <div class="desktop-main">
+        <div class="app-wrapper">
+          <div id="page-live" class="page active">
+            <nav class="top-nav">
+              <div class="logo">who<span>scored</span></div>
+              <div class="nav-pills">
+                <button class="nav-pill active" onclick="showMainPage('live')">
+                  Live
+                </button>
+                <button class="nav-pill" onclick="showMainPage('stats')">
+                  Stats
+                </button>
+                <button class="nav-pill" onclick="showMainPage('news')">
+                  News
+                </button>
+                <button class="nav-pill" onclick="showMainPage('dream')">
+                  Dream XI
+                </button>
+              </div>
+              <button class="search-btn" onclick="showPage('page-search')">
+                ⌕
+              </button>
+            </nav>
+
+            <div style="overflow-y: auto; height: calc(100vh - 130px)">
+              <div
+                class="wc-banner"
+                onclick="showMatchDetail('INDONESIA','t-indo','3','ARGENTINA','t-argentina','2','87\'','live','WORLD CUP MATCH')"
+              >
+                <img
+                  src="ASSEST/wc ball.jpg"
+                  class="wc-ball-icon"
+                  alt="WC Ball"
+                />
+                <div class="wc-banner-text">
+                  <div class="wc-banner-title">FIFA WORLD CUP 2026</div>
+                  <div class="wc-banner-sub">
+                    Group stage · 48 teams · 3 venues
+                  </div>
+                </div>
+                <div class="live-badge">LIVE NOW</div>
+              </div>
+
+              <div class="date-tabs">
+                <button
+                  class="date-tab active"
+                  onclick="switchDate(this,'today')"
+                >
+                  Today
+                </button>
+                <button class="date-tab" onclick="switchDate(this,'jun6')">
+                  6 Jun
+                </button>
+                <button class="date-tab" onclick="switchDate(this,'jun7')">
+                  7 Jun
+                </button>
+                <button class="date-tab" onclick="switchDate(this,'jun8')">
+                  8 Jun
+                </button>
+                <button class="date-tab" onclick="switchDate(this,'jun9')">
+                  9 Jun
+                </button>
+                <button class="date-tab" onclick="switchDate(this,'jun10')">
+                  10 Jun
+                </button>
+              </div>
+
+              <div class="filter-tabs">
+                <button class="filter-tab active">All</button>
+                <button class="filter-tab">In play</button>
+                <button class="filter-tab">Upcoming</button>
+                <button class="filter-tab">Finished</button>
+              </div>
+
+              <div id="wc-section-header" class="section-header">
+                <span class="section-title">WORLD CUP MATCH</span>
+                <button class="see-all">see all</button>
+              </div>
+
+              <div id="wc-matches" class="matches-container">
+                <div
+                  class="match-row live-match"
+                  onclick="showMatchDetail('INDONESIA','t-indo','3','ARGENTINA','t-argentina','2','87\'','live','WORLD CUP MATCH')"
+                >
+                  <div class="match-status">
+                    <span class="status-live"
+                      ><span class="live-dot"></span>87'</span
+                    >
+                  </div>
+                  <div class="team-name home t-indo">INDONESIA</div>
+                  <div class="score-block">
+                    <span class="score winner">3</span>
+                    <span class="score-dash">–</span>
+                    <span class="score loser">2</span>
+                  </div>
+                  <div class="team-name away t-argentina">ARGENTINA</div>
+                </div>
+                <div
+                  class="match-row"
+                  onclick="showMatchDetail('NETHERLANDS','t-netherlands','3','FRANCE','t-france','2','FT','ft','WORLD CUP MATCH')"
+                >
+                  <div class="match-status">
+                    <span class="status-ft">FT</span>
+                  </div>
+                  <div class="team-name home t-netherlands">NETHERLANDS</div>
+                  <div class="score-block">
+                    <span class="score winner">3</span>
+                    <span class="score-dash">–</span>
+                    <span class="score loser">2</span>
+                  </div>
+                  <div class="team-name away t-france">FRANCE</div>
+                </div>
+                <div
+                  class="match-row"
+                  onclick="showMatchDetail('PORTUGAL','t-portugal','6','BRAZIL','t-brazil','2','HT','ft','WORLD CUP MATCH')"
+                >
+                  <div class="match-status">
+                    <span class="status-ht">HT</span>
+                  </div>
+                  <div class="team-name home t-portugal">PORTUGAL</div>
+                  <div class="score-block">
+                    <span class="score winner">6</span>
+                    <span class="score-dash">–</span>
+                    <span class="score loser">2</span>
+                  </div>
+                  <div class="team-name away t-brazil">BRAZIL</div>
+                </div>
+                <div
+                  class="match-row"
+                  onclick="showMatchDetail('ENGLAND','','2','JAPAN','','0','FT','ft','WORLD CUP MATCH')"
+                >
+                  <div class="match-status">
+                    <span class="status-ft">FT</span>
+                  </div>
+                  <div class="team-name home">ENGLAND</div>
+                  <div class="score-block">
+                    <span class="score winner">2</span>
+                    <span class="score-dash">–</span>
+                    <span class="score loser">0</span>
+                  </div>
+                  <div class="team-name away">JAPAN</div>
+                </div>
+                <div
+                  class="match-row"
+                  onclick="showMatchDetail('ITALY','t-italy','3','SPAIN','t-spain','3','FT','ft','WORLD CUP MATCH')"
+                >
+                  <div class="match-status">
+                    <span class="status-ft">FT</span>
+                  </div>
+                  <div class="team-name home t-italy">ITALY</div>
+                  <div class="score-block">
+                    <span class="score draw">3</span>
+                    <span class="score-dash">–</span>
+                    <span class="score draw">3</span>
+                  </div>
+                  <div class="team-name away t-spain">SPAIN</div>
+                </div>
+                <div
+                  class="match-row"
+                  onclick="showMatchDetail('BELGIUM','t-belgium','3','NORWAY','t-norway','0','FT','ft','WORLD CUP MATCH')"
+                >
+                  <div class="match-status">
+                    <span class="status-ft">FT</span>
+                  </div>
+                  <div class="team-name home t-belgium">BELGIUM</div>
+                  <div class="score-block">
+                    <span class="score winner">3</span>
+                    <span class="score-dash">–</span>
+                    <span class="score loser">0</span>
+                  </div>
+                  <div class="team-name away t-norway">NORWAY</div>
+                </div>
+              </div>
+
+              <div
+                id="friendly-section-header"
+                class="section-header"
+                style="margin-top: 20px"
+              >
+                <span class="section-title">FRIENDLY MATCH</span>
+                <button class="see-all">see all</button>
+              </div>
+
+              <div
+                id="friendly-matches"
+                class="matches-container"
+                style="margin-bottom: 16px"
+              >
+                <div
+                  class="match-row"
+                  onclick="showMatchDetail('SAUDIA ARABIA','','3','TURKEY','','2','FT','ft','FRIENDLY MATCH')"
+                >
+                  <div class="match-status">
+                    <span class="status-ft">FT</span>
+                  </div>
+                  <div class="team-name home">SAUDIA ARABIA</div>
+                  <div class="score-block">
+                    <span class="score winner">3</span>
+                    <span class="score-dash">–</span>
+                    <span class="score loser">2</span>
+                  </div>
+                  <div class="team-name away">TURKEY</div>
+                </div>
+                <div
+                  class="match-row"
+                  onclick="showMatchDetail('INDONESIA','t-indo','3','JAPAN','','2','FT','ft','FRIENDLY MATCH')"
+                >
+                  <div class="match-status">
+                    <span class="status-ft">FT</span>
+                  </div>
+                  <div class="team-name home t-indo">INDONESIA</div>
+                  <div class="score-block">
+                    <span class="score winner">3</span>
+                    <span class="score-dash">–</span>
+                    <span class="score loser">2</span>
+                  </div>
+                  <div class="team-name away">JAPAN</div>
+                </div>
+                <div
+                  class="match-row"
+                  onclick="showMatchDetail('FRANCE','t-france','6','SPAIN','t-spain','2','FT','ft','FRIENDLY MATCH')"
+                >
+                  <div class="match-status">
+                    <span class="status-ft">FT</span>
+                  </div>
+                  <div class="team-name home t-france">FRANCE</div>
+                  <div class="score-block">
+                    <span class="score winner">6</span>
+                    <span class="score-dash">–</span>
+                    <span class="score loser">2</span>
+                  </div>
+                  <div class="team-name away t-spain">SPAIN</div>
+                </div>
+              </div>
+            </div>
+
+            <nav class="bottom-nav">
+              <button
+                class="bottom-nav-btn active"
+                onclick="showMainPage('live')"
+              >
+                <span class="icon">⚡</span>
+                <span class="label">Live</span>
+              </button>
+              <button class="bottom-nav-btn" onclick="showMainPage('stats')">
+                <span class="icon">📊</span>
+                <span class="label">Stats</span>
+              </button>
+              <button class="bottom-nav-btn" onclick="showMainPage('news')">
+                <span class="icon">📰</span>
+                <span class="label">News</span>
+              </button>
+              <button class="bottom-nav-btn" onclick="showMainPage('dream')">
+                <span class="icon">⭐</span>
+                <span class="label">Dream XI</span>
+              </button>
+            </nav>
+          </div>
+
+          <div id="page-stats" class="page">
+            <nav class="top-nav">
+              <div class="logo">who<span>scored</span></div>
+              <div class="nav-pills">
+                <button class="nav-pill" onclick="showMainPage('live')">
+                  Live
+                </button>
+                <button class="nav-pill active" onclick="showMainPage('stats')">
+                  Stats
+                </button>
+                <button class="nav-pill" onclick="showMainPage('news')">
+                  News
+                </button>
+                <button class="nav-pill" onclick="showMainPage('dream')">
+                  Dream XI
+                </button>
+              </div>
+              <button class="search-btn" onclick="showPage('page-search')">
+                ⌕
+              </button>
+            </nav>
+
+            <div style="overflow-y: auto; height: calc(100vh - 130px)">
+              <div style="padding: 14px 16px 0">
+                <div
+                  style="
+                    font-family: 'Rajdhani', sans-serif;
+                    font-size: 14px;
+                    font-weight: 700;
+                    letter-spacing: 2px;
+                    color: var(--text-secondary);
+                    text-transform: uppercase;
+                  "
+                >
+                  ALL AROUND WORLD CUP
+                </div>
+              </div>
+
+              <div class="stats-filter-row">
+                <button class="stats-filter-btn active">Summary</button>
+                <button
+                  class="stats-filter-btn fav-team-btn"
+                  onclick="showPage('page-fav-team')"
+                >
+                  FAVORITES TEAM
+                </button>
+                <button
+                  class="stats-filter-btn fav-man-btn"
+                  onclick="showPage('page-fav-player')"
+                >
+                  FAVORITES MAN
+                </button>
+                <button
+                  class="stats-filter-btn"
+                  onclick="showPage('page-filter')"
+                >
+                  FILTER
+                </button>
+              </div>
+
+              <div class="stats-table-container">
+                <div class="stats-table-header">
+                  <span>Nations</span>
+                  <span>Goals</span>
+                  <span>Shots</span>
+                  <span>Cncded</span>
+                  <span>Poss%</span>
+                  <span style="color: var(--accent)">Rating</span>
+                </div>
+
+                <div
+                  class="stats-table-row"
+                  onclick="showTeamStats('INDONESIA','t-indo','ASSEST/INDO.jpg','Rank #112',10,8,1,1,20,11,82,70)"
+                >
+                  <div class="nation-cell">
+                    <img src="ASSEST/INDO.jpg" class="nation-flag" alt="IDN" />
+                    <span class="nation-name t-indo">INDONESIA</span>
+                  </div>
+                  <span>20</span><span>82.2</span><span>11</span
+                  ><span>70%</span>
+                  <span class="rating-cell">8.21</span>
+                </div>
+                <div
+                  class="stats-table-row"
+                  onclick="showTeamStats('BRAZIL','t-brazil','ASSEST/brazil.jpg','Rank #3',10,7,2,1,19,8,81,69)"
+                >
+                  <div class="nation-cell">
+                    <img
+                      src="ASSEST/brazil.jpg"
+                      class="nation-flag"
+                      alt="BRA"
+                    />
+                    <span class="nation-name t-brazil">BRAZIL</span>
+                  </div>
+                  <span>19</span><span>81.5</span><span>8</span><span>69%</span>
+                  <span class="rating-cell">8.40</span>
+                </div>
+                <div
+                  class="stats-table-row"
+                  onclick="showTeamStats('FRANCE','t-france','ASSEST/f.jpg','Rank #2',10,7,1,2,18,6,81,60)"
+                >
+                  <div class="nation-cell">
+                    <img src="ASSEST/f.jpg" class="nation-flag" alt="FRA" />
+                    <span class="nation-name t-france">FRANCE</span>
+                  </div>
+                  <span>18</span><span>81.2</span><span>6</span><span>60%</span>
+                  <span class="rating-cell">8.20</span>
+                </div>
+                <div
+                  class="stats-table-row"
+                  onclick="showTeamStats('SPAIN','t-spain','ASSEST/spain.jpg','Rank #1',10,6,2,2,16,10,80,80)"
+                >
+                  <div class="nation-cell">
+                    <img src="ASSEST/spain.jpg" class="nation-flag" alt="ESP" />
+                    <span class="nation-name t-spain">SPAIN</span>
+                  </div>
+                  <span>16</span><span>80.2</span><span>10</span
+                  ><span>80%</span>
+                  <span class="rating-cell">8.00</span>
+                </div>
+                <div
+                  class="stats-table-row"
+                  onclick="showTeamStats('ARGENTINA','t-argentina','ASSEST/argen.jpg','Rank #4',10,6,1,3,15,12,80,67)"
+                >
+                  <div class="nation-cell">
+                    <img src="ASSEST/argen.jpg" class="nation-flag" alt="ARG" />
+                    <span class="nation-name t-argentina">ARGENTINA</span>
+                  </div>
+                  <span>15</span><span>80.1</span><span>12</span
+                  ><span>67%</span>
+                  <span class="rating-cell">8.10</span>
+                </div>
+              </div>
+
+              <div class="scorers-grid" style="margin-bottom: 16px">
+                <div class="scorer-card">
+                  <div class="scorer-card-title">Top Scorers</div>
+                  <div class="scorer-entry">
+                    <span class="scorer-rank gold">1</span>
+                    <img src="ASSEST/INDO.jpg" class="scorer-flag" alt="IDN" />
+                    <div class="scorer-info">
+                      <div
+                        class="scorer-name"
+                        onclick="showPlayerStats('ole')"
+                        style="cursor: pointer"
+                      >
+                        Ole Romeny
+                      </div>
+                      <div
+                        class="scorer-team t-indo"
+                        style="font-size: 9px; letter-spacing: 0.5px"
+                      >
+                        INDONESIA
+                      </div>
+                    </div>
+                    <span class="scorer-value">7</span>
+                  </div>
+                  <div class="scorer-entry">
+                    <span class="scorer-rank">2</span>
+                    <img
+                      src="ASSEST/brazil.jpg"
+                      class="scorer-flag"
+                      alt="BRA"
+                    />
+                    <div class="scorer-info">
+                      <div
+                        class="scorer-name"
+                        onclick="showPlayerStats('vinicius')"
+                        style="cursor: pointer"
+                      >
+                        Vinicius JR
+                      </div>
+                      <div
+                        class="scorer-team t-brazil"
+                        style="font-size: 9px; letter-spacing: 0.5px"
+                      >
+                        BRAZIL
+                      </div>
+                    </div>
+                    <span class="scorer-value">6</span>
+                  </div>
+                  <div class="scorer-entry">
+                    <span class="scorer-rank">3</span>
+                    <img src="ASSEST/spain.jpg" class="scorer-flag" alt="ESP" />
+                    <div class="scorer-info">
+                      <div
+                        class="scorer-name"
+                        onclick="showPlayerStats('yamal')"
+                        style="cursor: pointer"
+                      >
+                        Lamine Yamal
+                      </div>
+                      <div
+                        class="scorer-team t-spain"
+                        style="font-size: 9px; letter-spacing: 0.5px"
+                      >
+                        SPAIN
+                      </div>
+                    </div>
+                    <span class="scorer-value">5</span>
+                  </div>
+                </div>
+                <div class="scorer-card">
+                  <div class="scorer-card-title">Top Assists</div>
+                  <div class="scorer-entry">
+                    <span class="scorer-rank gold">1</span>
+                    <img
+                      src="ASSEST/brazil.jpg"
+                      class="scorer-flag"
+                      alt="BRA"
+                    />
+                    <div class="scorer-info">
+                      <div
+                        class="scorer-name"
+                        onclick="showPlayerStats('vinicius')"
+                        style="cursor: pointer"
+                      >
+                        Vinicius JR
+                      </div>
+                      <div
+                        class="scorer-team t-brazil"
+                        style="font-size: 9px; letter-spacing: 0.5px"
+                      >
+                        BRAZIL
+                      </div>
+                    </div>
+                    <span class="scorer-value">6</span>
+                  </div>
+                  <div class="scorer-entry">
+                    <span class="scorer-rank">2</span>
+                    <img src="ASSEST/spain.jpg" class="scorer-flag" alt="ESP" />
+                    <div class="scorer-info">
+                      <div
+                        class="scorer-name"
+                        onclick="showPlayerStats('pedri')"
+                        style="cursor: pointer"
+                      >
+                        Pedri
+                      </div>
+                      <div
+                        class="scorer-team t-spain"
+                        style="font-size: 9px; letter-spacing: 0.5px"
+                      >
+                        SPAIN
+                      </div>
+                    </div>
+                    <span class="scorer-value">5</span>
+                  </div>
+                  <div class="scorer-entry">
+                    <span class="scorer-rank">3</span>
+                    <img src="ASSEST/INDO.jpg" class="scorer-flag" alt="IDN" />
+                    <div class="scorer-info">
+                      <div
+                        class="scorer-name"
+                        onclick="showPlayerStats('thomhaye')"
+                        style="cursor: pointer"
+                      >
+                        Thom Haye
+                      </div>
+                      <div
+                        class="scorer-team t-indo"
+                        style="font-size: 9px; letter-spacing: 0.5px"
+                      >
+                        INDONESIA
+                      </div>
+                    </div>
+                    <span class="scorer-value">4</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <nav class="bottom-nav">
+              <button class="bottom-nav-btn" onclick="showMainPage('live')">
+                <span class="icon">⚡</span>
+                <span class="label">Live</span>
+              </button>
+              <button
+                class="bottom-nav-btn active"
+                onclick="showMainPage('stats')"
+              >
+                <span class="icon">📊</span>
+                <span class="label">Stats</span>
+              </button>
+              <button class="bottom-nav-btn" onclick="showMainPage('news')">
+                <span class="icon">📰</span>
+                <span class="label">News</span>
+              </button>
+              <button class="bottom-nav-btn" onclick="showMainPage('dream')">
+                <span class="icon">⭐</span>
+                <span class="label">Dream XI</span>
+              </button>
+            </nav>
+          </div>
+
+          <div id="page-news" class="page">
+            <nav class="top-nav">
+              <div class="logo">who<span>scored</span></div>
+              <div class="nav-pills">
+                <button class="nav-pill" onclick="showMainPage('live')">
+                  Live
+                </button>
+                <button class="nav-pill" onclick="showMainPage('stats')">
+                  Stats
+                </button>
+                <button class="nav-pill active" onclick="showMainPage('news')">
+                  News
+                </button>
+                <button class="nav-pill" onclick="showMainPage('dream')">
+                  Dream XI
+                </button>
+              </div>
+              <button class="search-btn" onclick="showPage('page-search')">
+                ⌕
+              </button>
+            </nav>
+
+            <div style="overflow-y: auto; height: calc(100vh - 130px)">
+              <div class="news-filter-row">
+                <button class="news-filter-btn active">ALL</button>
+                <button class="news-filter-btn">WORLD CUP</button>
+                <button class="news-filter-btn">ANALYSIS</button>
+                <button class="news-filter-btn">PREVIEW</button>
+              </div>
+
+              <div class="news-list">
+                <div
+                  class="news-card featured"
+                  onclick="openNewsModal('groupF')"
+                >
+                  <div class="news-card-inner">
+                    <img
+                      src="ASSEST/WC.jpg"
+                      class="news-featured-img"
+                      alt="WC"
+                    />
+                    <div class="news-featured-content">
+                      <span class="news-tag tag-wc">WORLD CUP 2026</span>
+                      <div class="news-headline">
+                        WhoScored's World Cup 2026 Group F Preview & Prediction
+                      </div>
+                      <div class="news-byline">
+                        Harry Petterson · Today, 09:07
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="news-card" onclick="openNewsModal('groupE')">
+                  <div class="news-card-inner">
+                    <img
+                      src="ASSEST/WC.jpg"
+                      class="news-thumb"
+                      alt="Analysis"
+                    />
+                    <div class="news-meta">
+                      <span class="news-tag tag-analysis">ANALYSIS</span>
+                      <div class="news-headline">
+                        World Cup 2026 Group E Preview & Prediction
+                      </div>
+                      <div class="news-byline">
+                        Tanmay Khanna · Today, 09:07
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="news-card" onclick="openNewsModal('groupD')">
+                  <div class="news-card-inner">
+                    <img src="ASSEST/wc ball.jpg" class="news-thumb" alt="WC" />
+                    <div class="news-meta">
+                      <span class="news-tag tag-wc">WORLD CUP 2026</span>
+                      <div class="news-headline">
+                        World Cup 2026 Group D Preview & Prediction
+                      </div>
+                      <div class="news-byline">
+                        Tanmay Khanna · Today, 09:07
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="news-card" onclick="openNewsModal('neymar')">
+                  <div class="news-card-inner">
+                    <img
+                      src="ASSEST/fabrizio.jpg"
+                      class="news-thumb"
+                      alt="Neymar"
+                    />
+                    <div class="news-meta">
+                      <span class="news-tag tag-wc">WORLD CUP 2026</span>
+                      <div class="news-headline">
+                        Neymar got injured in training!
+                      </div>
+                      <div class="news-byline">
+                        Fabrizio Romano · Today, 09:07
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="news-card" onclick="openNewsModal('indoFrance')">
+                  <div class="news-card-inner">
+                    <img
+                      src="ASSEST/jay.jpg"
+                      class="news-thumb"
+                      alt="Preview"
+                    />
+                    <div class="news-meta">
+                      <span class="news-tag tag-preview">PREVIEW</span>
+                      <div class="news-headline">
+                        Indonesia vs France Prediction & Match Preview
+                      </div>
+                      <div class="news-byline">
+                        Justin Lhaksana · Today, 09:07
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <nav class="bottom-nav">
+              <button class="bottom-nav-btn" onclick="showMainPage('live')">
+                <span class="icon">⚡</span>
+                <span class="label">Live</span>
+              </button>
+              <button class="bottom-nav-btn" onclick="showMainPage('stats')">
+                <span class="icon">📊</span>
+                <span class="label">Stats</span>
+              </button>
+              <button
+                class="bottom-nav-btn active"
+                onclick="showMainPage('news')"
+              >
+                <span class="icon">📰</span>
+                <span class="label">News</span>
+              </button>
+              <button class="bottom-nav-btn" onclick="showMainPage('dream')">
+                <span class="icon">⭐</span>
+                <span class="label">Dream XI</span>
+              </button>
+            </nav>
+          </div>
+
+          <div id="page-match-detail" class="page">
+            <nav class="top-nav">
+              <button class="back-btn" onclick="goBack()">← Back</button>
+              <div class="nav-title">WORLD CUP MATCH</div>
+              <div style="width: 60px"></div>
+            </nav>
+
+            <div style="overflow-y: auto; height: calc(100vh - 130px)">
+              <div class="match-detail-header">
+                <div class="match-teams-display">
+                  <div class="match-team-block">
+                    <div class="match-team-name t-indo">INDONESIA</div>
+                  </div>
+                  <div class="match-score-center">
+                    <div class="match-score-big">
+                      <span>3</span>
+                      <span class="match-score-dash">–</span>
+                      <span>2</span>
+                    </div>
+                    <div class="match-minute">
+                      <span class="live-dot"></span>87'
+                    </div>
+                  </div>
+                  <div class="match-team-block">
+                    <div class="match-team-name t-argentina">ARGENTINA</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="detail-tabs">
+                <div
+                  class="detail-tab active"
+                  onclick="switchDetailTab('summary', this)"
+                >
+                  SUMMARY
+                </div>
+                <div
+                  class="detail-tab"
+                  onclick="switchDetailTab('lineup', this)"
+                >
+                  LINEUP
+                </div>
+                <div
+                  class="detail-tab"
+                  onclick="switchDetailTab('matchstats', this)"
+                >
+                  STATS
+                </div>
+              </div>
+
+              <div id="tab-summary" class="tab-content active">
+                <div
+                  style="
+                    text-align: center;
+                    padding: 30px 20px;
+                    color: var(--text-secondary);
+                    font-size: 13px;
+                  "
+                >
+                  <div style="font-size: 40px; margin-bottom: 10px">⚽</div>
+                  <div style="font-weight: 600">Match in progress</div>
+                  <div style="font-size: 12px; margin-top: 4px">
+                    Detailed events coming soon
+                  </div>
+                </div>
+              </div>
+
+              <div id="tab-lineup" class="tab-content">
+                <div style="display: flex; gap: 8px; margin-bottom: 14px">
+                  <button
+                    onclick="showLineup('home')"
+                    id="lineup-btn-indo"
+                    style="
+                      flex: 1;
+                      padding: 8px;
+                      border-radius: 10px;
+                      border: 1px solid var(--accent);
+                      background: var(--accent-dim);
+                      color: var(--accent);
+                      font-weight: 700;
+                      font-size: 12px;
+                      cursor: pointer;
+                      font-family: 'Exo 2', sans-serif;
+                      letter-spacing: 0.5px;
+                    "
+                  >
+                    INDONESIA
+                  </button>
+                  <button
+                    onclick="showLineup('away')"
+                    id="lineup-btn-arg"
+                    style="
+                      flex: 1;
+                      padding: 8px;
+                      border-radius: 10px;
+                      border: 1px solid var(--border);
+                      background: transparent;
+                      color: var(--text-secondary);
+                      font-weight: 700;
+                      font-size: 12px;
+                      cursor: pointer;
+                      font-family: 'Exo 2', sans-serif;
+                      letter-spacing: 0.5px;
+                    "
+                  >
+                    ARGENTINA
+                  </button>
+                </div>
+
+                <div id="lineup-home"></div>
+
+                <div id="lineup-away" style="display: none"></div>
+              </div>
+
+              <div id="tab-matchstats" class="tab-content">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 16px;
+                    padding: 0 4px;
+                  "
+                >
+                  <span
+                    style="
+                      font-size: 12px;
+                      font-weight: 700;
+                      color: var(--red);
+                      letter-spacing: 1px;
+                    "
+                    >INDONESIA</span
+                  >
+                  <span
+                    style="
+                      font-size: 12px;
+                      font-weight: 700;
+                      color: var(--blue);
+                      letter-spacing: 1px;
+                    "
+                    >ARGENTINA</span
+                  >
+                </div>
+
+                <div class="stats-section-label">Possession & Shots</div>
+
+                <div class="stat-bar-row">
+                  <span class="stat-value-left">43%</span>
+                  <div class="stat-bar-center">
+                    <span class="stat-label">Possession</span>
+                    <div class="stat-bars">
+                      <div class="stat-bar-left" style="width: 43%"></div>
+                      <div class="stat-bar-right" style="width: 57%"></div>
+                    </div>
+                  </div>
+                  <span class="stat-value-right">57%</span>
+                </div>
+
+                <div class="stat-bar-row">
+                  <span class="stat-value-left">14</span>
+                  <div class="stat-bar-center">
+                    <span class="stat-label">Total Shot</span>
+                    <div class="stat-bars">
+                      <div class="stat-bar-left" style="width: 44%"></div>
+                      <div class="stat-bar-right" style="width: 56%"></div>
+                    </div>
+                  </div>
+                  <span class="stat-value-right">18</span>
+                </div>
+
+                <div class="stat-bar-row">
+                  <span class="stat-value-left">10</span>
+                  <div class="stat-bar-center">
+                    <span class="stat-label">Shots on Target</span>
+                    <div class="stat-bars">
+                      <div class="stat-bar-left" style="width: 53%"></div>
+                      <div class="stat-bar-right" style="width: 47%"></div>
+                    </div>
+                  </div>
+                  <span class="stat-value-right">9</span>
+                </div>
+
+                <div class="stats-section-label" style="margin-top: 20px">
+                  Passing & Duels
+                </div>
+
+                <div class="stat-bar-row">
+                  <span class="stat-value-left">339</span>
+                  <div class="stat-bar-center">
+                    <span class="stat-label">Passes</span>
+                    <div class="stat-bars">
+                      <div class="stat-bar-left" style="width: 39%"></div>
+                      <div class="stat-bar-right" style="width: 61%"></div>
+                    </div>
+                  </div>
+                  <span class="stat-value-right">521</span>
+                </div>
+
+                <div class="stat-bar-row">
+                  <span class="stat-value-left">74%</span>
+                  <div class="stat-bar-center">
+                    <span class="stat-label">Pass Accuracy</span>
+                    <div class="stat-bars">
+                      <div class="stat-bar-left" style="width: 46%"></div>
+                      <div class="stat-bar-right" style="width: 54%"></div>
+                    </div>
+                  </div>
+                  <span class="stat-value-right">88%</span>
+                </div>
+
+                <div class="stat-bar-row">
+                  <span class="stat-value-left">58%</span>
+                  <div class="stat-bar-center">
+                    <span class="stat-label">Duel Won</span>
+                    <div class="stat-bars">
+                      <div class="stat-bar-left" style="width: 58%"></div>
+                      <div class="stat-bar-right" style="width: 42%"></div>
+                    </div>
+                  </div>
+                  <span class="stat-value-right">42%</span>
+                </div>
+
+                <div class="stats-section-label" style="margin-top: 20px">
+                  Discipline
+                </div>
+
+                <div class="stat-bar-row">
+                  <span class="stat-value-left">11</span>
+                  <div class="stat-bar-center">
+                    <span class="stat-label">Fouls</span>
+                    <div class="stat-bars">
+                      <div class="stat-bar-left" style="width: 44%"></div>
+                      <div class="stat-bar-right" style="width: 56%"></div>
+                    </div>
+                  </div>
+                  <span class="stat-value-right">14</span>
+                </div>
+
+                <div class="stat-bar-row">
+                  <span class="stat-value-left">2</span>
+                  <div class="stat-bar-center">
+                    <span class="stat-label">Yellow Cards</span>
+                    <div class="stat-bars">
+                      <div class="stat-bar-left" style="width: 40%"></div>
+                      <div class="stat-bar-right" style="width: 60%"></div>
+                    </div>
+                  </div>
+                  <span class="stat-value-right">3</span>
+                </div>
+
+                <div class="stat-bar-row" style="margin-bottom: 0">
+                  <span class="stat-value-left">4</span>
+                  <div class="stat-bar-center">
+                    <span class="stat-label">Corners</span>
+                    <div class="stat-bars">
+                      <div class="stat-bar-left" style="width: 36%"></div>
+                      <div class="stat-bar-right" style="width: 64%"></div>
+                    </div>
+                  </div>
+                  <span class="stat-value-right">7</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="page-team-stats" class="page">
+            <nav class="top-nav">
+              <button class="back-btn" onclick="goBack()">← Back</button>
+              <div class="nav-title">TEAM STATISTICS</div>
+              <div style="width: 60px"></div>
+            </nav>
+
+            <div style="overflow-y: auto; height: calc(100vh - 70px)">
+              <div class="team-header-card">
+                <div class="team-header-top">
+                  <img
+                    src="ASSEST/INDO.jpg"
+                    class="team-flag-big"
+                    alt="Indonesia"
+                  />
+                  <div class="team-header-info">
+                    <div class="team-name-big t-indo">INDONESIA</div>
+                    <div class="team-rank">Rank #112</div>
+                  </div>
+                </div>
+                <div class="team-record-row">
+                  <div class="record-item">
+                    <div class="record-value">10</div>
+                    <div class="record-label">Matches</div>
+                  </div>
+                  <div class="record-item">
+                    <div class="record-value">8</div>
+                    <div class="record-label">Wins</div>
+                  </div>
+                  <div class="record-item">
+                    <div class="record-value">1</div>
+                    <div class="record-label">Draws</div>
+                  </div>
+                  <div class="record-item">
+                    <div class="record-value">1</div>
+                    <div class="record-label">Losses</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="key-stats-section">
+                <div class="key-stats-title">Key Statistics</div>
+
+                <div class="key-stat-row">
+                  <div class="key-stat-label-row">
+                    <span class="key-stat-name">Goals</span>
+                    <span class="key-stat-value">20</span>
+                  </div>
+                  <div class="key-stat-bar">
+                    <div class="key-stat-fill" style="width: 80%"></div>
+                  </div>
+                </div>
+
+                <div class="key-stat-row">
+                  <div class="key-stat-label-row">
+                    <span class="key-stat-name">Goal Conceded</span>
+                    <span class="key-stat-value">11</span>
+                  </div>
+                  <div class="key-stat-bar">
+                    <div class="key-stat-fill" style="width: 55%"></div>
+                  </div>
+                </div>
+
+                <div class="key-stat-row">
+                  <div class="key-stat-label-row">
+                    <span class="key-stat-name">Shots</span>
+                    <span class="key-stat-value">90</span>
+                  </div>
+                  <div class="key-stat-bar">
+                    <div class="key-stat-fill" style="width: 90%"></div>
+                  </div>
+                </div>
+
+                <div class="key-stat-row">
+                  <div class="key-stat-label-row">
+                    <span class="key-stat-name">Possession</span>
+                    <span class="key-stat-value">70%</span>
+                  </div>
+                  <div class="key-stat-bar">
+                    <div class="key-stat-fill" style="width: 70%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="page-player-stats" class="page">
+            <nav class="top-nav">
+              <button class="back-btn" onclick="goBack()">← Back</button>
+              <div class="nav-title">PLAYER STATISTICS</div>
+              <button
+                style="
+                  background: none;
+                  border: none;
+                  font-size: 22px;
+                  color: var(--gold);
+                  cursor: pointer;
+                "
+              ></button>
+            </nav>
+
+            <div class="player-header-card">
+              <div class="player-header-top">
+                <img
+                  id="ps-photo"
+                  src="ASSEST/ole.jpg"
+                  class="player-photo-big"
+                  alt="Ole Romeny"
+                />
+                <div class="player-header-info">
+                  <div id="ps-name" class="player-name-big">OLE ROMENY</div>
+                  <div id="ps-subinfo" class="player-sub-info">
+                    INDONESIA FORWARD · #10
+                  </div>
+                </div>
+                <div id="ps-number" class="player-number-big">#10</div>
+              </div>
+              <div class="player-quick-stats">
+                <div class="player-quick-stat">
+                  <div id="ps-q-matches" class="player-stat-val">10</div>
+                  <div class="player-stat-lbl">Matches</div>
+                </div>
+                <div class="player-quick-stat">
+                  <div id="ps-q-goals" class="player-stat-val">4</div>
+                  <div class="player-stat-lbl">Goals</div>
+                </div>
+                <div class="player-quick-stat">
+                  <div id="ps-q-assists" class="player-stat-val">3</div>
+                  <div class="player-stat-lbl">Assists</div>
+                </div>
+                <div class="player-quick-stat">
+                  <div id="ps-q-rating" class="player-stat-val">8.21</div>
+                  <div class="player-stat-lbl">Rating</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="player-tabs">
+              <button
+                class="player-tab active"
+                onclick="switchPlayerTab('overview', this)"
+              >
+                Overview
+              </button>
+              <button
+                class="player-tab"
+                onclick="switchPlayerTab('advanced', this)"
+              >
+                Advanced Stats
+              </button>
+            </div>
+
+            <div
+              id="ptab-overview"
+              class="player-tab-panel active"
+              style="overflow-y: auto; height: calc(100vh - 215px)"
+            >
+              <div class="player-overview-card">
+                <div class="overview-row">
+                  <span class="overview-key">Minutes played</span
+                  ><span id="ps-minutes" class="overview-val">560</span>
+                </div>
+                <div class="overview-row">
+                  <span class="overview-key">Goals</span
+                  ><span id="ps-goals" class="overview-val">4</span>
+                </div>
+                <div class="overview-row">
+                  <span class="overview-key">Assists</span
+                  ><span id="ps-assists" class="overview-val">3</span>
+                </div>
+                <div class="overview-row">
+                  <span class="overview-key">Shots</span
+                  ><span id="ps-shots" class="overview-val">16</span>
+                </div>
+                <div class="overview-row">
+                  <span class="overview-key">Shots on target</span
+                  ><span id="ps-shots-ot" class="overview-val">7</span>
+                </div>
+                <div class="overview-row">
+                  <span class="overview-key">Pass Accuracy</span
+                  ><span id="ps-pass" class="overview-val">72%</span>
+                </div>
+                <div class="overview-row">
+                  <span class="overview-key">Dribbles (success)</span
+                  ><span id="ps-dribbles" class="overview-val">15 (61%)</span>
+                </div>
+                <div class="overview-row">
+                  <span class="overview-key">Yellow cards</span
+                  ><span id="ps-yellow" class="overview-val">1</span>
+                </div>
+                <div class="overview-row">
+                  <span class="overview-key">Red cards</span
+                  ><span id="ps-red" class="overview-val">0</span>
+                </div>
+                <div class="overview-row">
+                  <span class="overview-key">Rating</span
+                  ><span id="ps-rating" class="overview-val highlight"
+                    >8.21</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div
+              id="ptab-advanced"
+              class="player-tab-panel"
+              style="height: calc(100vh - 215px); overflow-y: auto"
+            >
+              <div class="adv-scroll" id="adv-scroll-container">
+                <div class="adv-card">
+                  <div class="adv-card-header">
+                    <span class="adv-card-title">Advanced Metrics</span>
+                    <span class="adv-card-badge">Season</span>
+                  </div>
+                  <div class="adv-metrics-grid" id="adv-metrics-grid"></div>
+                </div>
+
+                <div class="adv-card">
+                  <div class="adv-card-header">
+                    <span class="adv-card-title">Performance Radar</span>
+                    <span class="adv-card-badge">vs Avg</span>
+                  </div>
+                  <div class="adv-radar-wrap">
+                    <svg
+                      id="adv-radar-svg"
+                      class="adv-radar-svg"
+                      viewBox="0 0 300 280"
+                      xmlns="http://www.w3.org/2000/svg"
+                    ></svg>
+                  </div>
+                </div>
+
+                <div class="adv-card">
+                  <div class="adv-card-header">
+                    <span class="adv-card-title">Performance Trend</span>
+                    <span class="adv-card-badge">Last 5</span>
+                  </div>
+                  <div class="adv-trend-body">
+                    <div class="adv-trend-chart">
+                      <svg
+                        id="adv-trend-svg"
+                        class="adv-trend-svg"
+                        viewBox="0 0 320 100"
+                        xmlns="http://www.w3.org/2000/svg"
+                        preserveAspectRatio="none"
+                      ></svg>
+                    </div>
+                    <div class="adv-trend-matches" id="adv-trend-matches"></div>
+                    <div class="adv-trend-summary" id="adv-trend-summary"></div>
+                  </div>
+                </div>
+
+                <div class="adv-card">
+                  <div class="adv-card-header">
+                    <span class="adv-card-title"
+                      >Strengths &amp; Weaknesses</span
+                    >
+                  </div>
+                  <div class="adv-sw-body" id="adv-sw-body"></div>
+                </div>
+
+                <div class="adv-card">
+                  <div class="adv-card-header">
+                    <span class="adv-card-title">Player Archetype</span>
+                    <span class="adv-card-badge" id="adv-archetype-pos-badge"
+                      >FWD</span
+                    >
+                  </div>
+                  <div class="adv-archetype-body" id="adv-archetype-body"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="page-search" class="page">
+            <nav class="top-nav">
+              <button class="back-btn" onclick="goBack()">← Back</button>
+              <div class="nav-title" id="search-nav-title">SEARCH</div>
+              <div style="width: 60px"></div>
+            </nav>
+
+            <div class="search-type-tabs">
+              <button
+                class="search-type-tab active"
+                id="tab-team-btn"
+                onclick="switchSearchTab('team')"
+              >
+                TEAM
+              </button>
+              <button
+                class="search-type-tab"
+                id="tab-player-btn"
+                onclick="switchSearchTab('player')"
+              >
+                PLAYER
+              </button>
+            </div>
+
+            <div id="search-team-panel" class="search-container">
+              <div class="search-input-wrap">
+                <span style="color: var(--text-dim); font-size: 16px">⌕</span>
+                <input
+                  id="search-team-input"
+                  class="search-input"
+                  type="text"
+                  placeholder="Search National Team"
+                  oninput="filterTeams(this.value)"
+                />
+              </div>
+              <div class="popular-label">POPULAR NATIONAL TEAM</div>
+              <div class="popular-list" id="team-list">
+                <div
+                  class="popular-item"
+                  onclick="showTeamStats('INDONESIA','t-indo','ASSEST/INDO.jpg','Rank #112',10,8,1,1,20,11,82,70)"
+                  data-name="indonesia"
+                >
+                  <img src="ASSEST/INDO.jpg" class="popular-flag" alt="IDN" />
+                  <div class="popular-info">
+                    <div class="popular-name t-indo">INDONESIA</div>
+                    <div class="popular-rank">Rank #112</div>
+                  </div>
+                  <button class="star-btn active">★</button>
+                </div>
+                <div
+                  class="popular-item"
+                  onclick="showTeamStats('BRAZIL','t-brazil','ASSEST/brazil.jpg','Rank #3',10,7,2,1,19,8,81,69)"
+                  data-name="brazil"
+                >
+                  <img src="ASSEST/brazil.jpg" class="popular-flag" alt="BRA" />
+                  <div class="popular-info">
+                    <div class="popular-name t-brazil">BRAZIL</div>
+                    <div class="popular-rank">Rank #3</div>
+                  </div>
+                  <button class="star-btn">☆</button>
+                </div>
+                <div
+                  class="popular-item"
+                  onclick="showTeamStats('FRANCE','t-france','ASSEST/f.jpg','Rank #2',10,7,1,2,18,6,81,60)"
+                  data-name="france"
+                >
+                  <img src="ASSEST/f.jpg" class="popular-flag" alt="FRA" />
+                  <div class="popular-info">
+                    <div class="popular-name t-france">FRANCE</div>
+                    <div class="popular-rank">Rank #2</div>
+                  </div>
+                  <button class="star-btn">☆</button>
+                </div>
+                <div
+                  class="popular-item"
+                  onclick="showTeamStats('SPAIN','t-spain','ASSEST/spain.jpg','Rank #1',10,6,2,2,16,10,80,80)"
+                  data-name="spain"
+                >
+                  <img src="ASSEST/spain.jpg" class="popular-flag" alt="ESP" />
+                  <div class="popular-info">
+                    <div class="popular-name t-spain">SPAIN</div>
+                    <div class="popular-rank">Rank #1</div>
+                  </div>
+                  <button class="star-btn">☆</button>
+                </div>
+                <div
+                  class="popular-item"
+                  onclick="showTeamStats('ARGENTINA','t-argentina','ASSEST/argen.jpg','Rank #5',10,6,1,3,17,12,79,65)"
+                  data-name="argentina"
+                >
+                  <img src="ASSEST/argen.jpg" class="popular-flag" alt="ARG" />
+                  <div class="popular-info">
+                    <div class="popular-name t-argentina">ARGENTINA</div>
+                    <div class="popular-rank">Rank #5</div>
+                  </div>
+                  <button class="star-btn">☆</button>
+                </div>
+                <div
+                  class="popular-item"
+                  onclick="showTeamStats('NETHERLANDS','t-netherlands','ASSEST/argen.jpg','Rank #7',10,5,3,2,14,10,78,58)"
+                  data-name="netherlands"
+                >
+                  <img src="ASSEST/argen.jpg" class="popular-flag" alt="NED" />
+                  <div class="popular-info">
+                    <div class="popular-name t-netherlands">NETHERLANDS</div>
+                    <div class="popular-rank">Rank #7</div>
+                  </div>
+                  <button class="star-btn">☆</button>
+                </div>
+                <div
+                  class="popular-item"
+                  onclick="showTeamStats('PORTUGAL','t-portugal','ASSEST/argen.jpg','Rank #6',10,6,2,2,18,9,80,62)"
+                  data-name="portugal"
+                >
+                  <img src="ASSEST/argen.jpg" class="popular-flag" alt="POR" />
+                  <div class="popular-info">
+                    <div class="popular-name t-portugal">PORTUGAL</div>
+                    <div class="popular-rank">Rank #6</div>
+                  </div>
+                  <button class="star-btn">☆</button>
+                </div>
+              </div>
+              <div id="team-empty" class="search-empty" style="display: none">
+                No team found
+              </div>
+            </div>
+
+            <div
+              id="search-player-panel"
+              class="search-container"
+              style="display: none"
+            >
+              <div class="search-input-wrap">
+                <span style="color: var(--text-dim); font-size: 16px">⌕</span>
+                <input
+                  id="search-player-input"
+                  class="search-input"
+                  type="text"
+                  placeholder="Search Player"
+                  oninput="filterPlayers(this.value)"
+                />
+              </div>
+              <div class="popular-label">POPULAR PLAYERS</div>
+              <div class="popular-list" id="player-list">
+                <div
+                  class="popular-item"
+                  onclick="showPlayerStats('ole')"
+                  data-name="ole romeny indonesia forward"
+                >
+                  <img src="ASSEST/ole.jpg" class="popular-flag" alt="Ole" />
+                  <div class="popular-info">
+                    <div class="popular-name t-indo">OLE ROMENY</div>
+                    <div class="popular-rank">INDONESIA · Forward</div>
+                  </div>
+                  <span class="player-search-goals">7 ⚽</span>
+                </div>
+                <div
+                  class="popular-item"
+                  onclick="showPlayerStats('vinicius')"
+                  data-name="vinicius jr brazil forward"
+                >
+                  <img
+                    src="ASSEST/brazil.jpg"
+                    class="popular-flag"
+                    alt="Vini"
+                  />
+                  <div class="popular-info">
+                    <div class="popular-name t-brazil">VINICIUS JR</div>
+                    <div class="popular-rank">BRAZIL · Forward</div>
+                  </div>
+                  <span class="player-search-goals">6 ⚽</span>
+                </div>
+                <div
+                  class="popular-item"
+                  onclick="showPlayerStats('yamal')"
+                  data-name="lamine yamal spain forward"
+                >
+                  <img
+                    src="ASSEST/spain.jpg"
+                    class="popular-flag"
+                    alt="Yamal"
+                  />
+                  <div class="popular-info">
+                    <div class="popular-name t-spain">LAMINE YAMAL</div>
+                    <div class="popular-rank">SPAIN · Forward</div>
+                  </div>
+                  <span class="player-search-goals">5 ⚽</span>
+                </div>
+                <div
+                  class="popular-item"
+                  onclick="showPlayerStats('pedri')"
+                  data-name="pedri spain midfielder"
+                >
+                  <img
+                    src="ASSEST/spain.jpg"
+                    class="popular-flag"
+                    alt="Pedri"
+                  />
+                  <div class="popular-info">
+                    <div class="popular-name t-spain">PEDRI</div>
+                    <div class="popular-rank">SPAIN · Midfielder</div>
+                  </div>
+                  <span class="player-search-goals">5 🅰️</span>
+                </div>
+                <div
+                  class="popular-item"
+                  onclick="showPlayerStats('thomhaye')"
+                  data-name="thom haye indonesia midfielder"
+                >
+                  <img src="ASSEST/INDO.jpg" class="popular-flag" alt="Thom" />
+                  <div class="popular-info">
+                    <div class="popular-name t-indo">THOM HAYE</div>
+                    <div class="popular-rank">INDONESIA · Midfielder</div>
+                  </div>
+                  <span class="player-search-goals">4 🅰️</span>
+                </div>
+                <div
+                  class="popular-item"
+                  onclick="showPlayerStats('maarten')"
+                  data-name="maarten paes indonesia goalkeeper"
+                >
+                  <img
+                    src="ASSEST/Maarten_Paes_2024.png"
+                    class="popular-flag"
+                    alt="Maarten"
+                  />
+                  <div class="popular-info">
+                    <div class="popular-name t-indo">MAARTEN PAES</div>
+                    <div class="popular-rank">INDONESIA · Goalkeeper</div>
+                  </div>
+                  <span class="player-search-goals">8.4 ⭐</span>
+                </div>
+                <div
+                  class="popular-item"
+                  onclick="showPlayerStats('ivar')"
+                  data-name="ivar jenner indonesia midfielder"
+                >
+                  <img src="ASSEST/ivar.jpg" class="popular-flag" alt="Ivar" />
+                  <div class="popular-info">
+                    <div class="popular-name t-indo">IVAR JENNER</div>
+                    <div class="popular-rank">INDONESIA · Midfielder</div>
+                  </div>
+                  <span class="player-search-goals">3 ⚽</span>
+                </div>
+                <div
+                  class="popular-item"
+                  onclick="showPlayerStats('kevin')"
+                  data-name="kevin diks indonesia defender"
+                >
+                  <img
+                    src="ASSEST/kevin.jpg"
+                    class="popular-flag"
+                    alt="Kevin"
+                  />
+                  <div class="popular-info">
+                    <div class="popular-name t-indo">KEVIN DIKS</div>
+                    <div class="popular-rank">INDONESIA · Defender</div>
+                  </div>
+                  <span class="player-search-goals">2 ⚽</span>
+                </div>
+              </div>
+              <div id="player-empty" class="search-empty" style="display: none">
+                No player found
+              </div>
+            </div>
+          </div>
+
+          <div id="page-fav-team" class="page">
+            <nav class="top-nav">
+              <button class="back-btn" onclick="goBack()">← Back</button>
+              <div class="nav-title">FAVORITES</div>
+              <div style="width: 60px"></div>
+            </nav>
+
+            <div style="overflow-y: auto; height: calc(100vh - 62px)">
+              <div class="favorites-tabs">
+                <div
+                  class="fav-tab active"
+                  id="ftab-team"
+                  onclick="switchFavMain('team')"
+                >
+                  🏴 TEAM
+                </div>
+                <div
+                  class="fav-tab"
+                  id="ftab-player"
+                  onclick="switchFavMain('player')"
+                >
+                  👤 PLAYER
+                </div>
+              </div>
+
+              <div id="fav-main-team">
+                <div class="fav-search-wrap">
+                  <span
+                    style="
+                      color: var(--text-dim);
+                      font-size: 15px;
+                      flex-shrink: 0;
+                    "
+                    >⌕</span
+                  >
+                  <input
+                    id="fav-team-search"
+                    class="fav-search-input"
+                    type="text"
+                    placeholder="Search national team…"
+                    oninput="favFilterTeams(this.value)"
+                  />
+                </div>
+
+                <div id="fav-team-results" style="display: none">
+                  <div class="fav-results-label">RESULTS</div>
+                  <div
+                    id="fav-team-results-list"
+                    class="fav-results-list"
+                  ></div>
+                </div>
+
+                <div class="fav-section-header">
+                  <span class="fav-section-label">MY FAVORITE TEAMS</span>
+                  <span id="fav-team-count" class="fav-count-badge">0</span>
+                </div>
+                <div id="fav-team-list" class="fav-card-grid"></div>
+                <div id="fav-team-empty" class="fav-empty-state">
+                  <div class="fav-empty-icon">🏴</div>
+                  <div class="fav-empty-title">No favorite teams yet</div>
+                  <div class="fav-empty-sub">
+                    Search above and tap ★ to follow a team
+                  </div>
+                </div>
+              </div>
+
+              <div id="fav-main-player" style="display: none">
+                <div class="fav-search-wrap">
+                  <span
+                    style="
+                      color: var(--text-dim);
+                      font-size: 15px;
+                      flex-shrink: 0;
+                    "
+                    >⌕</span
+                  >
+                  <input
+                    id="fav-player-search"
+                    class="fav-search-input"
+                    type="text"
+                    placeholder="Search player…"
+                    oninput="favFilterPlayers(this.value)"
+                  />
+                </div>
+
+                <div id="fav-player-results" style="display: none">
+                  <div class="fav-results-label">RESULTS</div>
+                  <div
+                    id="fav-player-results-list"
+                    class="fav-results-list"
+                  ></div>
+                </div>
+                <div class="fav-section-header">
+                  <span class="fav-section-label">MY FAVORITE PLAYERS</span>
+                  <span id="fav-player-count" class="fav-count-badge">0</span>
+                </div>
+                <div id="fav-player-list" class="fav-card-grid"></div>
+                <div id="fav-player-empty" class="fav-empty-state">
+                  <div class="fav-empty-icon">👤</div>
+                  <div class="fav-empty-title">No favorite players yet</div>
+                  <div class="fav-empty-sub">
+                    Search above and tap ★ to follow a player
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="page-fav-player" class="page">
+            <nav class="top-nav">
+              <button class="back-btn" onclick="goBack()">← Back</button>
+              <div class="nav-title">FAVORITES</div>
+              <div style="width: 60px"></div>
+            </nav>
+            <div style="overflow-y: auto; height: calc(100vh - 62px)">
+              <div class="favorites-tabs">
+                <div
+                  class="fav-tab"
+                  id="ftab2-team"
+                  onclick="switchFavMain2('team')"
+                >
+                  🏴 TEAM
+                </div>
+                <div
+                  class="fav-tab active"
+                  id="ftab2-player"
+                  onclick="switchFavMain2('player')"
+                >
+                  👤 PLAYER
+                </div>
+              </div>
+              <div id="fav-main2-team" style="display: none">
+                <div class="fav-search-wrap">
+                  <span
+                    style="
+                      color: var(--text-dim);
+                      font-size: 15px;
+                      flex-shrink: 0;
+                    "
+                    >⌕</span
+                  >
+                  <input
+                    id="fav2-team-search"
+                    class="fav-search-input"
+                    type="text"
+                    placeholder="Search national team…"
+                    oninput="favFilterTeams2(this.value)"
+                  />
+                </div>
+                <div id="fav2-team-results" style="display: none">
+                  <div class="fav-results-label">RESULTS</div>
+                  <div
+                    id="fav2-team-results-list"
+                    class="fav-results-list"
+                  ></div>
+                </div>
+                <div class="fav-section-header">
+                  <span class="fav-section-label">MY FAVORITE TEAMS</span>
+                  <span id="fav2-team-count" class="fav-count-badge">0</span>
+                </div>
+                <div id="fav2-team-list" class="fav-card-grid"></div>
+                <div id="fav2-team-empty" class="fav-empty-state">
+                  <div class="fav-empty-icon">🏴</div>
+                  <div class="fav-empty-title">No favorite teams yet</div>
+                  <div class="fav-empty-sub">
+                    Search above and tap ★ to follow a team
+                  </div>
+                </div>
+              </div>
+              <div id="fav-main2-player">
+                <div class="fav-search-wrap">
+                  <span
+                    style="
+                      color: var(--text-dim);
+                      font-size: 15px;
+                      flex-shrink: 0;
+                    "
+                    >⌕</span
+                  >
+                  <input
+                    id="fav2-player-search"
+                    class="fav-search-input"
+                    type="text"
+                    placeholder="Search player…"
+                    oninput="favFilterPlayers2(this.value)"
+                  />
+                </div>
+                <div id="fav2-player-results" style="display: none">
+                  <div class="fav-results-label">RESULTS</div>
+                  <div
+                    id="fav2-player-results-list"
+                    class="fav-results-list"
+                  ></div>
+                </div>
+                <div class="fav-section-header">
+                  <span class="fav-section-label">MY FAVORITE PLAYERS</span>
+                  <span id="fav2-player-count" class="fav-count-badge">0</span>
+                </div>
+                <div id="fav2-player-list" class="fav-card-grid"></div>
+                <div id="fav2-player-empty" class="fav-empty-state">
+                  <div class="fav-empty-icon">👤</div>
+                  <div class="fav-empty-title">No favorite players yet</div>
+                  <div class="fav-empty-sub">
+                    Search above and tap ★ to follow a player
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="page-filter" class="page">
+            <nav class="top-nav">
+              <button class="back-btn" onclick="goBack()">← Back</button>
+              <div class="nav-title">FILTER STATISTICS</div>
+              <div style="width: 60px"></div>
+            </nav>
+
+            <div class="filter-page-container">
+              <div class="filter-section-title">TOURNAMENT</div>
+              <div class="filter-chips">
+                <button class="filter-chip" onclick="toggleChip(this)">
+                  ALL
+                </button>
+                <button class="filter-chip active" onclick="toggleChip(this)">
+                  WORLD CUP 2026
+                </button>
+                <button class="filter-chip" onclick="toggleChip(this)">
+                  FRIENDLY MATCH
+                </button>
+              </div>
+
+              <div>
+                <input
+                  class="filter-all-teams-input"
+                  value="ALL TEAMS"
+                  readonly
+                />
+              </div>
+
+              <div class="filter-section-title">STATISTICS</div>
+              <div class="filter-checkbox-list">
+                <div class="filter-checkbox-item" onclick="toggleCheck(this)">
+                  <div class="checkbox checked"></div>
+                  <span class="filter-checkbox-label">GOALS</span>
+                </div>
+                <div class="filter-checkbox-item" onclick="toggleCheck(this)">
+                  <div class="checkbox checked"></div>
+                  <span class="filter-checkbox-label">ASSIST</span>
+                </div>
+                <div class="filter-checkbox-item" onclick="toggleCheck(this)">
+                  <div class="checkbox checked"></div>
+                  <span class="filter-checkbox-label">SHOTS</span>
+                </div>
+                <div class="filter-checkbox-item" onclick="toggleCheck(this)">
+                  <div class="checkbox"></div>
+                  <span class="filter-checkbox-label">POSSESSION</span>
+                </div>
+                <div class="filter-checkbox-item" onclick="toggleCheck(this)">
+                  <div class="checkbox checked"></div>
+                  <span class="filter-checkbox-label">PASS ACCURACY</span>
+                </div>
+                <div class="filter-checkbox-item" onclick="toggleCheck(this)">
+                  <div class="checkbox checked"></div>
+                  <span class="filter-checkbox-label">RATING</span>
+                </div>
+                <div class="filter-checkbox-item" onclick="toggleCheck(this)">
+                  <div class="checkbox"></div>
+                  <span class="filter-checkbox-label">GOAL CONCEDED</span>
+                </div>
+              </div>
+
+              <div class="filter-section-title">SORT BY</div>
+              <div class="radio-group">
+                <div class="radio-item" onclick="selectRadio(this, 'sort')">
+                  <div class="radio checked" data-group="sort"></div>
+                  <span class="radio-label">HIGHEST</span>
+                </div>
+                <div class="radio-item" onclick="selectRadio(this, 'sort')">
+                  <div class="radio" data-group="sort"></div>
+                  <span class="radio-label">LOWEST</span>
+                </div>
+              </div>
+
+              <div class="filter-actions">
+                <button class="btn-reset" onclick="goBack()">RESET</button>
+                <button class="btn-apply" onclick="goBack()">
+                  APPLY FILTER
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="page-dream" class="page">
+            <nav class="top-nav">
+              <div class="logo">who<span>scored</span></div>
+              <div class="nav-pills">
+                <button class="nav-pill" onclick="showMainPage('live')">
+                  Live
+                </button>
+                <button class="nav-pill" onclick="showMainPage('stats')">
+                  Stats
+                </button>
+                <button class="nav-pill" onclick="showMainPage('news')">
+                  News
+                </button>
+                <button class="nav-pill active" onclick="showMainPage('dream')">
+                  Dream XI
+                </button>
+              </div>
+              <button class="search-btn" onclick="showPage('page-search')">
+                ⌕
+              </button>
+            </nav>
+
+            <div
+              style="
+                overflow-y: auto;
+                height: calc(100vh - 130px);
+                padding-bottom: 80px;
+              "
+            >
+              <div class="dream-header-banner">
+                <div class="dream-header-icon">⭐</div>
+                <div>
+                  <div class="dream-header-title">DREAM XI</div>
+                  <div class="dream-header-sub">
+                    Build your ultimate World Cup squad
+                  </div>
+                </div>
+              </div>
+
+              <div class="dream-section-label">Choose Formation</div>
+              <div class="dream-formation-row">
+                <button
+                  class="dream-formation-btn active"
+                  id="form-433"
+                  onclick="selectFormation('4-3-3',this)"
+                >
+                  <span class="dream-form-num">4-3-3</span>
+                  <span class="dream-form-desc">Attack</span>
+                </button>
+                <button
+                  class="dream-formation-btn"
+                  id="form-442"
+                  onclick="selectFormation('4-4-2',this)"
+                >
+                  <span class="dream-form-num">4-4-2</span>
+                  <span class="dream-form-desc">Classic</span>
+                </button>
+                <button
+                  class="dream-formation-btn"
+                  id="form-352"
+                  onclick="selectFormation('3-5-2',this)"
+                >
+                  <span class="dream-form-num">3-5-2</span>
+                  <span class="dream-form-desc">Control</span>
+                </button>
+              </div>
+
+              <div class="dream-pitch-wrap">
+                <div class="dream-pitch" id="dream-pitch"></div>
+              </div>
+
+              <div class="dream-rating-bar" id="dream-rating-bar">
+                <div class="dream-rating-label">Team Rating</div>
+                <div class="dream-rating-value" id="dream-team-rating">—</div>
+              </div>
+
+              <div class="dream-section-label" style="margin-top: 14px">
+                Select Players
+                <span
+                  id="dream-pool-hint"
+                  style="
+                    color: var(--text-dim);
+                    font-weight: 400;
+                    font-size: 11px;
+                  "
+                  >— tap a slot above first</span
+                >
+              </div>
+              <div id="dream-player-pool" class="dream-player-pool">
+                <div class="dream-pool-empty">
+                  Tap a position slot on the pitch to pick a player
+                </div>
+              </div>
+            </div>
+
+            <nav class="bottom-nav">
+              <button class="bottom-nav-btn" onclick="showMainPage('live')">
+                <span class="icon">⚡</span>
+                <span class="label">Live</span>
+              </button>
+              <button class="bottom-nav-btn" onclick="showMainPage('stats')">
+                <span class="icon">📊</span>
+                <span class="label">Stats</span>
+              </button>
+              <button class="bottom-nav-btn" onclick="showMainPage('news')">
+                <span class="icon">📰</span>
+                <span class="label">News</span>
+              </button>
+              <button
+                class="bottom-nav-btn active"
+                onclick="showMainPage('dream')"
+              >
+                <span class="icon">⭐</span>
+                <span class="label">Dream XI</span>
+              </button>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <aside class="desktop-right">
+        <div>
+          <div class="right-panel-title">Tournament</div>
+          <div class="right-wc-badge" onclick="showMainPage('live')">
+            <img src="ASSEST/wc ball.jpg" alt="WC Ball" />
+            <div class="right-wc-info">
+              <div class="title">FIFA WORLD CUP 2026</div>
+              <div class="sub">Group Stage · 48 Teams</div>
+            </div>
+            <span class="right-live-tag">LIVE</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="right-panel-title">Top Scorers</div>
+          <div class="right-scorer-list">
+            <div class="right-scorer-item" onclick="showPlayerStats('ole')">
+              <span class="right-scorer-rank gold">1</span>
+              <img src="ASSEST/INDO.jpg" class="right-scorer-flag" alt="IDN" />
+              <div>
+                <div class="right-scorer-name">Ole Romeny</div>
+                <div class="right-scorer-team t-indo">INDONESIA</div>
+              </div>
+              <span class="right-scorer-goals">7</span>
+            </div>
+            <div
+              class="right-scorer-item"
+              onclick="showPlayerStats('vinicius')"
+            >
+              <span class="right-scorer-rank">2</span>
+              <img
+                src="ASSEST/brazil.jpg"
+                class="right-scorer-flag"
+                alt="BRA"
+              />
+              <div>
+                <div class="right-scorer-name">Vinicius JR</div>
+                <div class="right-scorer-team t-brazil">BRAZIL</div>
+              </div>
+              <span class="right-scorer-goals">6</span>
+            </div>
+            <div class="right-scorer-item" onclick="showPlayerStats('yamal')">
+              <span class="right-scorer-rank">3</span>
+              <img src="ASSEST/spain.jpg" class="right-scorer-flag" alt="ESP" />
+              <div>
+                <div class="right-scorer-name">Lamine Yamal</div>
+                <div class="right-scorer-team t-spain">SPAIN</div>
+              </div>
+              <span class="right-scorer-goals">5</span>
+            </div>
+            <div class="right-scorer-item" onclick="showPlayerStats('messi')">
+              <span class="right-scorer-rank">4</span>
+              <img src="ASSEST/argen.jpg" class="right-scorer-flag" alt="ARG" />
+              <div>
+                <div class="right-scorer-name">L. Messi</div>
+                <div class="right-scorer-team t-argentina">ARGENTINA</div>
+              </div>
+              <span class="right-scorer-goals">4</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="right-panel-title">Next Match</div>
+          <div
+            class="right-upcoming-item"
+            onclick="switchDate(document.querySelector('.date-tab:nth-child(3)'),'jun7')"
+          >
+            <div class="right-upcoming-label">World Cup 2026 · Jun 7</div>
+            <div class="right-upcoming-teams">
+              <span class="right-team-name home t-indo">INDONESIA</span>
+              <span class="right-vs">VS</span>
+              <span class="right-team-name away t-brazil">BRAZIL</span>
+            </div>
+            <div class="right-upcoming-time">🕐 14:00 WIB</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="right-panel-title">Top Assists</div>
+          <div class="right-scorer-list">
+            <div
+              class="right-scorer-item"
+              onclick="showPlayerStats('vinicius')"
+            >
+              <span class="right-scorer-rank gold">1</span>
+              <img
+                src="ASSEST/brazil.jpg"
+                class="right-scorer-flag"
+                alt="BRA"
+              />
+              <div>
+                <div class="right-scorer-name">Vinicius JR</div>
+                <div class="right-scorer-team t-brazil">BRAZIL</div>
+              </div>
+              <span class="right-scorer-goals">6</span>
+            </div>
+            <div class="right-scorer-item" onclick="showPlayerStats('pedri')">
+              <span class="right-scorer-rank">2</span>
+              <img src="ASSEST/spain.jpg" class="right-scorer-flag" alt="ESP" />
+              <div>
+                <div class="right-scorer-name">Pedri</div>
+                <div class="right-scorer-team t-spain">SPAIN</div>
+              </div>
+              <span class="right-scorer-goals">5</span>
+            </div>
+            <div
+              class="right-scorer-item"
+              onclick="showPlayerStats('thomhaye')"
+            >
+              <span class="right-scorer-rank">3</span>
+              <img src="ASSEST/INDO.jpg" class="right-scorer-flag" alt="IDN" />
+              <div>
+                <div class="right-scorer-name">Thom Haye</div>
+                <div class="right-scorer-team t-indo">INDONESIA</div>
+              </div>
+              <span class="right-scorer-goals">4</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div
+      id="news-modal-overlay"
+      class="news-modal-overlay"
+      onclick="closeNewsModal()"
+    >
+      <div class="news-modal" onclick="event.stopPropagation()">
+        <button class="news-modal-close" onclick="closeNewsModal()">✕</button>
+        <div id="news-modal-tag" class="news-modal-tag"></div>
+        <h2 id="news-modal-title" class="news-modal-title"></h2>
+        <div id="news-modal-byline" class="news-modal-byline"></div>
+        <img id="news-modal-img" class="news-modal-img" src="" alt="" />
+        <div id="news-modal-body" class="news-modal-body"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      function setSidebarActive(id) {
+        document
+          .querySelectorAll(".sidebar-nav-item")
+          .forEach((el) => el.classList.remove("active"));
+        if (id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.add("active");
+        }
+      }
+
+      const ALL_TEAMS = [
+        {
+          id: "indonesia",
+          name: "INDONESIA",
+          cls: "t-indo",
+          img: "ASSEST/INDO.jpg",
+          rank: "Rank #112",
+          w: 8,
+          d: 1,
+          l: 1,
+          goals: 20,
+          conceded: 11,
+          shots: 82,
+          poss: 70,
+          matchesP: 10,
+          matchesW: 8,
+          matchesD: 1,
+          matchesL: 1,
+          rating: "8.21",
+        },
+        {
+          id: "brazil",
+          name: "BRAZIL",
+          cls: "t-brazil",
+          img: "ASSEST/brazil.jpg",
+          rank: "Rank #3",
+          w: 7,
+          d: 2,
+          l: 1,
+          goals: 19,
+          conceded: 8,
+          shots: 81,
+          poss: 69,
+          matchesP: 10,
+          matchesW: 7,
+          matchesD: 2,
+          matchesL: 1,
+          rating: "8.40",
+        },
+        {
+          id: "france",
+          name: "FRANCE",
+          cls: "t-france",
+          img: "ASSEST/f.jpg",
+          rank: "Rank #2",
+          w: 7,
+          d: 1,
+          l: 2,
+          goals: 18,
+          conceded: 6,
+          shots: 81,
+          poss: 60,
+          matchesP: 10,
+          matchesW: 7,
+          matchesD: 1,
+          matchesL: 2,
+          rating: "8.20",
+        },
+        {
+          id: "spain",
+          name: "SPAIN",
+          cls: "t-spain",
+          img: "ASSEST/spain.jpg",
+          rank: "Rank #1",
+          w: 6,
+          d: 2,
+          l: 2,
+          goals: 16,
+          conceded: 10,
+          shots: 80,
+          poss: 80,
+          matchesP: 10,
+          matchesW: 6,
+          matchesD: 2,
+          matchesL: 2,
+          rating: "8.00",
+        },
+        {
+          id: "argentina",
+          name: "ARGENTINA",
+          cls: "t-argentina",
+          img: "ASSEST/argen.jpg",
+          rank: "Rank #4",
+          w: 6,
+          d: 1,
+          l: 3,
+          goals: 15,
+          conceded: 12,
+          shots: 80,
+          poss: 67,
+          matchesP: 10,
+          matchesW: 6,
+          matchesD: 1,
+          matchesL: 3,
+          rating: "8.10",
+        },
+        {
+          id: "netherlands",
+          name: "NETHERLANDS",
+          cls: "t-netherlands",
+          img: "ASSEST/argen.jpg",
+          rank: "Rank #7",
+          w: 5,
+          d: 3,
+          l: 2,
+          goals: 14,
+          conceded: 10,
+          shots: 78,
+          poss: 58,
+          matchesP: 10,
+          matchesW: 5,
+          matchesD: 3,
+          matchesL: 2,
+          rating: "7.90",
+        },
+        {
+          id: "portugal",
+          name: "PORTUGAL",
+          cls: "t-portugal",
+          img: "ASSEST/argen.jpg",
+          rank: "Rank #6",
+          w: 6,
+          d: 2,
+          l: 2,
+          goals: 18,
+          conceded: 9,
+          shots: 80,
+          poss: 62,
+          matchesP: 10,
+          matchesW: 6,
+          matchesD: 2,
+          matchesL: 2,
+          rating: "8.05",
+        },
+      ];
+
+      const ALL_PLAYERS = [
+        {
+          id: "ole",
+          name: "OLE ROMENY",
+          sub: "INDONESIA · Forward",
+          img: "ASSEST/ole.jpg",
+          goals: 7,
+          assists: 2,
+          rating: "8.1",
+          pos: "ST",
+          num: 9,
+        },
+        {
+          id: "vinicius",
+          name: "VINICIUS JR",
+          sub: "BRAZIL · Forward",
+          img: "ASSEST/brazil.jpg",
+          goals: 6,
+          assists: 6,
+          rating: "8.4",
+          pos: "LW",
+          num: 7,
+        },
+        {
+          id: "yamal",
+          name: "LAMINE YAMAL",
+          sub: "SPAIN · Forward",
+          img: "ASSEST/spain.jpg",
+          goals: 5,
+          assists: 3,
+          rating: "8.0",
+          pos: "RW",
+          num: 19,
+        },
+        {
+          id: "pedri",
+          name: "PEDRI",
+          sub: "SPAIN · Midfielder",
+          img: "ASSEST/spain.jpg",
+          goals: 2,
+          assists: 5,
+          rating: "7.9",
+          pos: "CM",
+          num: 8,
+        },
+        {
+          id: "thomhaye",
+          name: "THOM HAYE",
+          sub: "INDONESIA · Midfielder",
+          img: "ASSEST/INDO.jpg",
+          goals: 1,
+          assists: 4,
+          rating: "7.8",
+          pos: "CM",
+          num: 8,
+        },
+        {
+          id: "maarten",
+          name: "MAARTEN PAES",
+          sub: "INDONESIA · Goalkeeper",
+          img: "ASSEST/Maarten_Paes_2024.png",
+          goals: 0,
+          assists: 0,
+          rating: "8.4",
+          pos: "GK",
+          num: 1,
+        },
+        {
+          id: "ivar",
+          name: "IVAR JENNER",
+          sub: "INDONESIA · Midfielder",
+          img: "ASSEST/ivar.jpg",
+          goals: 3,
+          assists: 2,
+          rating: "7.7",
+          pos: "CM",
+          num: 6,
+        },
+        {
+          id: "kevin",
+          name: "KEVIN DIKS",
+          sub: "INDONESIA · Defender",
+          img: "ASSEST/kevin.jpg",
+          goals: 2,
+          assists: 1,
+          rating: "7.5",
+          pos: "RB",
+          num: 22,
+        },
+        {
+          id: "koci",
+          name: "EGY MAULANA",
+          sub: "INDONESIA · Winger",
+          img: "ASSEST/koci.jpg",
+          goals: 2,
+          assists: 2,
+          rating: "7.3",
+          pos: "LW",
+          num: 19,
+        },
+        {
+          id: "verdonk",
+          name: "CALVIN VERDONK",
+          sub: "INDONESIA · Defender",
+          img: "ASSEST/verdonk.jpg",
+          goals: 1,
+          assists: 1,
+          rating: "7.2",
+          pos: "LB",
+          num: 12,
+        },
+        {
+          id: "jay",
+          name: "JAY IDZES",
+          sub: "INDONESIA · Defender",
+          img: "ASSEST/jay.jpg",
+          goals: 1,
+          assists: 0,
+          rating: "7.6",
+          pos: "CB",
+          num: 5,
+        },
+      ];
+
+      let favTeams = new Set(["indonesia"]);
+      let favPlayers = new Set(["ole", "ivar", "kevin", "verdonk"]);
+
+      function renderFavTeamCard(t) {
+        return `<div class="fav-card" onclick="showTeamStats('${t.name}','${t.cls}','${t.img}','${t.rank}',${t.matchesP},${t.matchesW},${t.matchesD},${t.matchesL},${t.goals},${t.conceded},${t.shots},${t.poss})">
+          <button class="fav-card-remove" onclick="event.stopPropagation();removeFavTeam('${t.id}')" title="Remove">✕</button>
+          <img class="fav-card-img" src="${t.img}" alt="${t.name}" />
+          <div class="fav-card-name ${t.cls}">${t.name}</div>
+          <div class="fav-card-sub">${t.rank}</div>
+          <div class="fav-card-stats">
+            <div class="fav-card-stat"><span class="fav-card-stat-val">${t.goals}</span><span class="fav-card-stat-lbl">Goals</span></div>
+            <div class="fav-card-stat"><span class="fav-card-stat-val">${t.poss}%</span><span class="fav-card-stat-lbl">Poss</span></div>
+            <div class="fav-card-stat"><span class="fav-card-stat-val">${t.rating}</span><span class="fav-card-stat-lbl">Rate</span></div>
+          </div>
+        </div>`;
+      }
+
+      function renderFavPlayerCard(p) {
+        return `<div class="fav-card" onclick="showPlayerStats('${p.id}')">
+          <button class="fav-card-remove" onclick="event.stopPropagation();removeFavPlayer('${p.id}')" title="Remove">✕</button>
+          <img class="fav-card-img" src="${p.img}" alt="${p.name}" />
+          <div class="fav-card-name">${p.name}</div>
+          <div class="fav-card-sub">${p.sub}</div>
+          <div class="fav-card-stats">
+            <div class="fav-card-stat"><span class="fav-card-stat-val">${p.goals}</span><span class="fav-card-stat-lbl">Goals</span></div>
+            <div class="fav-card-stat"><span class="fav-card-stat-val">${p.assists}</span><span class="fav-card-stat-lbl">Assist</span></div>
+            <div class="fav-card-stat"><span class="fav-card-stat-val">${p.rating}</span><span class="fav-card-stat-lbl">Rate</span></div>
+          </div>
+        </div>`;
+      }
+
+      function refreshFavTeams() {
+        const items = ALL_TEAMS.filter((t) => favTeams.has(t.id));
+        ["fav-team-list", "fav2-team-list"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.innerHTML = items.map(renderFavTeamCard).join("");
+        });
+        ["fav-team-empty", "fav2-team-empty"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.style.display = items.length ? "none" : "flex";
+        });
+        ["fav-team-count", "fav2-team-count"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = items.length;
+        });
+      }
+
+      function refreshFavPlayers() {
+        const items = ALL_PLAYERS.filter((p) => favPlayers.has(p.id));
+        ["fav-player-list", "fav2-player-list"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.innerHTML = items.map(renderFavPlayerCard).join("");
+        });
+        ["fav-player-empty", "fav2-player-empty"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.style.display = items.length ? "none" : "flex";
+        });
+        ["fav-player-count", "fav2-player-count"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = items.length;
+        });
+      }
+
+      function removeFavTeam(id) {
+        favTeams.delete(id);
+        refreshFavTeams();
+      }
+      function removeFavPlayer(id) {
+        favPlayers.delete(id);
+        refreshFavPlayers();
+      }
+
+      function addFavTeam(id, btn) {
+        favTeams.add(id);
+        if (btn) {
+          btn.textContent = "★ Following";
+          btn.classList.add("active");
+        }
+        refreshFavTeams();
+      }
+      function addFavPlayer(id, btn) {
+        favPlayers.add(id);
+        if (btn) {
+          btn.textContent = "★ Following";
+          btn.classList.add("active");
+        }
+        refreshFavPlayers();
+      }
+
+      function buildTeamResultItem(t, isFav) {
+        return `<div class="fav-result-item">
+          <img class="fav-result-img" src="${t.img}" alt="${t.name}" />
+          <div class="fav-result-info">
+            <div class="fav-result-name ${t.cls}">${t.name}</div>
+            <div class="fav-result-sub">${t.rank}</div>
+          </div>
+          <button class="fav-add-btn ${isFav ? "active" : ""}" id="fav-btn-t-${
+          t.id
+        }"
+            onclick="event.stopPropagation();toggleFavTeamBtn('${t.id}',this)">
+            ${isFav ? "★ Following" : "☆ Follow"}
+          </button>
+        </div>`;
+      }
+
+      function buildPlayerResultItem(p, isFav) {
+        return `<div class="fav-result-item" onclick="showPlayerStats('${
+          p.id
+        }')">
+          <img class="fav-result-img" src="${p.img}" alt="${p.name}" />
+          <div class="fav-result-info">
+            <div class="fav-result-name">${p.name}</div>
+            <div class="fav-result-sub">${p.sub}</div>
+          </div>
+          <button class="fav-add-btn ${isFav ? "active" : ""}" id="fav-btn-p-${
+          p.id
+        }"
+            onclick="event.stopPropagation();toggleFavPlayerBtn('${
+              p.id
+            }',this)">
+            ${isFav ? "★ Following" : "☆ Follow"}
+          </button>
+        </div>`;
+      }
+
+      function toggleFavTeamBtn(id, btn) {
+        if (favTeams.has(id)) {
+          favTeams.delete(id);
+          btn.textContent = "☆ Follow";
+          btn.classList.remove("active");
+        } else {
+          favTeams.add(id);
+          btn.textContent = "★ Following";
+          btn.classList.add("active");
+        }
+        refreshFavTeams();
+      }
+      function toggleFavPlayerBtn(id, btn) {
+        if (favPlayers.has(id)) {
+          favPlayers.delete(id);
+          btn.textContent = "☆ Follow";
+          btn.classList.remove("active");
+        } else {
+          favPlayers.add(id);
+          btn.textContent = "★ Following";
+          btn.classList.add("active");
+        }
+        refreshFavPlayers();
+      }
+
+      function favFilterTeams(q) {
+        _runTeamFilter(q, "fav-team-results", "fav-team-results-list");
+      }
+      function favFilterTeams2(q) {
+        _runTeamFilter(q, "fav2-team-results", "fav2-team-results-list");
+      }
+      function favFilterPlayers(q) {
+        _runPlayerFilter(q, "fav-player-results", "fav-player-results-list");
+      }
+      function favFilterPlayers2(q) {
+        _runPlayerFilter(q, "fav2-player-results", "fav2-player-results-list");
+      }
+
+      function _runTeamFilter(q, wrapperId, listId) {
+        const wrap = document.getElementById(wrapperId);
+        const list = document.getElementById(listId);
+        if (!q.trim()) {
+          wrap.style.display = "none";
+          return;
+        }
+        wrap.style.display = "block";
+        const matches = ALL_TEAMS.filter((t) =>
+          t.name.toLowerCase().includes(q.toLowerCase())
+        );
+        list.innerHTML = matches.length
+          ? matches
+              .map((t) => buildTeamResultItem(t, favTeams.has(t.id)))
+              .join("")
+          : `<div class="fav-no-results">No team found for "${q}"</div>`;
+      }
+      function _runPlayerFilter(q, wrapperId, listId) {
+        const wrap = document.getElementById(wrapperId);
+        const list = document.getElementById(listId);
+        if (!q.trim()) {
+          wrap.style.display = "none";
+          return;
+        }
+        wrap.style.display = "block";
+        const matches = ALL_PLAYERS.filter((p) =>
+          (p.name + " " + p.sub).toLowerCase().includes(q.toLowerCase())
+        );
+        list.innerHTML = matches.length
+          ? matches
+              .map((p) => buildPlayerResultItem(p, favPlayers.has(p.id)))
+              .join("")
+          : `<div class="fav-no-results">No player found for "${q}"</div>`;
+      }
+
+      function switchFavMain(tab) {
+        document.getElementById("fav-main-team").style.display =
+          tab === "team" ? "" : "none";
+        document.getElementById("fav-main-player").style.display =
+          tab === "player" ? "" : "none";
+        document
+          .getElementById("ftab-team")
+          .classList.toggle("active", tab === "team");
+        document
+          .getElementById("ftab-player")
+          .classList.toggle("active", tab === "player");
+      }
+      function switchFavMain2(tab) {
+        document.getElementById("fav-main2-team").style.display =
+          tab === "team" ? "" : "none";
+        document.getElementById("fav-main2-player").style.display =
+          tab === "player" ? "" : "none";
+        document
+          .getElementById("ftab2-team")
+          .classList.toggle("active", tab === "team");
+        document
+          .getElementById("ftab2-player")
+          .classList.toggle("active", tab === "player");
+      }
+
+      refreshFavTeams();
+      refreshFavPlayers();
+    </script>
+  </body>
+</html>
